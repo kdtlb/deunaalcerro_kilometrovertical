@@ -1,0 +1,40 @@
+/* Custom Scrollbar for a premium feel */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f5f5f7;
+}
+::-webkit-scrollbar-thumb {
+    background: #8c7051;
+    border-radius: 4px;
+}
+
+/* Cinematic slow zoom for the Hero Image */
+@keyframes slowZoom {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.1); }
+}
+.zoom-slow {
+    animation: slowZoom 20s ease-in-out infinite alternate;
+}
+
+/* Initial fade-up for hero elements */
+@keyframes fadeUp {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+.fade-up {
+    animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Scroll-triggered animation classes */
+.fade-up-scroll {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fade-up-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}

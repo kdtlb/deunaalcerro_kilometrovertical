@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expédition | Cordillère de Sama</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <link rel="stylesheet" href="styles.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        forest: '#1B2C24',
+                        earth: '#8C7051',
+                        stone: '#F5F5F7',
+                        obsidian: '#111111'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-stone text-obsidian antialiased selection:bg-earth selection:text-white">
+
+    <header class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-obsidian/40 z-10"></div>
+        <img src="lg2.jpg" 
+             alt="Paysage de montagne" 
+             class="absolute inset-0 w-full h-full object-cover zoom-slow">
+        
+        <div class="relative z-20 text-center text-white px-4 fade-up">
+                        <p class="uppercase tracking-[0.3em] text-sm md:text-base mb-4 font-medium opacity-90">DeUnaAlCerro présente :</p>
+            <p class="uppercase tracking-[0.3em] text-sm md:text-base mb-4 font-medium opacity-90">Kilomètre Vertical</p>
+            <h1 class="text-5xl md:text-7xl font-light tracking-tight mb-6">Cordillère de Sama</h1>
+            <p class="text-lg md:text-xl font-light opacity-80 max-w-lg mx-auto">Là où le défi commence et où le silence s’exprime.</p>
+        </div>
+
+        <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-obsidian/90 to-transparent z-20 pb-12 pt-24 px-6">
+            <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-white text-center divide-x divide-white/20">
+
+                <div>
+                    <span class="block text-3xl font-light">11 <span class="text-sm">km</span></span>
+                    <span class="text-xs uppercase tracking-widest opacity-60">Distance</span>
+                </div>
+
+                <div>
+                    <span class="block text-3xl font-light">3,240 <span class="text-sm">m</span></span>
+                    <span class="text-xs uppercase tracking-widest opacity-60">Altitude max.</span>
+                </div>
+
+                <div>
+                    <span class="block text-3xl font-light">1 <span class="text-sm">Jour</span></span>
+                    <span class="text-xs uppercase tracking-widest opacity-60">Durée</span>
+                </div>
+
+                <div>
+                    <span class="block text-3xl font-light">Medium</span>
+                    <span class="text-xs uppercase tracking-widest opacity-60">Difficulté</span>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-3xl mx-auto">
+            
+            <div class="text-center mb-16 fade-up-scroll">
+                <h2 class="text-3xl md:text-4xl font-light tracking-tight text-obsidian mb-4">Chronologie du parcours</h2>
+                <p class="text-gray-500 font-light text-sm md:text-base">
+                    Un itinéraire de 11 kilomètres marqué par une montée abrupte et une longue descente contrôlée.
+                </p>
+            </div>
+
+            <div class="relative border-l border-gray-200 ml-4 md:ml-12">
+                
+                <div class="mb-12 ml-8 md:ml-12 relative fade-up-scroll group">
+                    <div class="absolute -left-[41px] md:-left-[57px] top-1 w-4 h-4 bg-white border-[3px] border-earth rounded-full shadow-sm group-hover:bg-earth transition-colors duration-300"></div>
+                    
+                    <div class="flex flex-col md:flex-row gap-6 items-start">
+                        <div class="flex-1">
+                            <span class="text-earth text-xs font-bold tracking-widest uppercase mb-1 block">Km 0 • 2,094m</span>
+                            <h3 class="text-xl font-medium text-obsidian mb-2">Le début de l’ascension</h3>
+                            <p class="text-gray-600 font-light text-sm leading-relaxed">
+                                Le parcours commence dans une vallée relativement douce, mais la montée s’impose immédiatement. Le terrain s’élève progressivement, imposant un rythme constant alors que l’altitude augmente rapidement dès les premiers kilomètres.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-12 ml-8 md:ml-12 relative fade-up-scroll group">
+                    <div class="absolute -left-[41px] md:-left-[57px] top-1 w-4 h-4 bg-white border-[3px] border-earth rounded-full shadow-sm group-hover:bg-earth transition-colors duration-300"></div>
+                    
+                    <div class="flex flex-col md:flex-row gap-6 items-start">
+                        <div class="flex-1">
+                            <span class="text-earth text-xs font-bold tracking-widest uppercase mb-1 block">Km 4 • 3,240m</span>
+                            <h3 class="text-xl font-medium text-obsidian mb-2">Point culminant</h3>
+                            <p class="text-gray-600 font-light text-sm leading-relaxed">
+                                Après une montée soutenue et exigeante, le parcours atteint son point le plus élevé. L’air devient plus léger et le paysage s’ouvre, marquant la transition entre l’ascension et la descente.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="mb-12 ml-8 md:ml-12 relative fade-up-scroll group">
+                    <div class="absolute -left-[41px] md:-left-[57px] top-1 w-4 h-4 bg-white border-[3px] border-earth rounded-full shadow-sm group-hover:bg-earth transition-colors duration-300"></div>
+                    
+                    <div class="flex flex-col md:flex-row gap-6 items-start">
+                        <div class="flex-1">
+                            <span class="text-earth text-xs font-bold tracking-widest uppercase mb-1 block">Km 7 • 2,387m</span>
+                            <h3 class="text-xl font-medium text-obsidian mb-2">La longue descente</h3>
+                            <p class="text-gray-600 font-light text-sm leading-relaxed">
+                                Le sentier bascule vers une descente continue. Le terrain devient plus rapide mais exige davantage de contrôle, sollicitant les jambes alors que l’altitude diminue progressivement.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ml-8 md:ml-12 relative fade-up-scroll group">
+                    <div class="absolute -left-[41px] md:-left-[57px] top-1 w-4 h-4 bg-earth rounded-full shadow-sm ring-4 ring-earth/20"></div>
+                    
+                    <div class="flex flex-col md:flex-row gap-6 items-start">
+                        <div class="flex-1">
+                            <span class="text-obsidian/60 text-xs font-bold tracking-widest uppercase mb-1 block">Km 11 • 2,145m</span>
+                            <h3 class="text-xl font-medium text-obsidian mb-2">Retour à la vallée</h3>
+                            <p class="text-gray-600 font-light text-sm leading-relaxed">
+                                Le parcours redescend progressivement vers des altitudes plus basses. L’air devient plus dense et le paysage s’adoucit, concluant un itinéraire marqué par le contraste entre une montée intense et une descente prolongée.
+                            </p>
+                        </div>
+                           
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-forest relative overflow-hidden">
+        <div class="max-w-5xl mx-auto relative z-10">
+            <h2 class="text-3xl font-light mb-4 fade-up-scroll text-stone">Profil d’altitude</h2>
+            <p class="text-gray-100 font-light mb-12 fade-up-scroll text-sm">Analyse de l’effort requis sur l’ensemble du parcours dans la cordillère de Sama.</p>
+            
+            <div class="bg-white/80 backdrop-blur-xl p-6 md:p-10 rounded-2xl shadow-2xl border border-white/20 fade-up-scroll relative overflow-hidden">
+                <canvas id="elevationChart" height="100"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-obsidian text-white">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16">
+            
+        <div class="fade-up-scroll">
+            <h2 class="text-3xl font-light mb-8">Analyse du parcours</h2>
+            <div class="space-y-6 text-sm font-light">
+
+                <div class="flex justify-between border-b border-white/10 pb-4">
+                    <span class="text-gray-400">Distance totale</span>
+                    <span>11 km</span>
+                </div>
+
+                <div class="flex justify-between border-b border-white/10 pb-4">
+                    <span class="text-gray-400">Dénivelé positif</span>
+                    <span>+ 1,146 m</span>
+                </div>
+
+                <div class="flex justify-between border-b border-white/10 pb-4">
+                    <span class="text-gray-400">Dénivelé négatif</span>
+                    <span>- 1,095 m</span>
+                </div>
+
+                <div class="flex justify-between border-b border-white/10 pb-4">
+                    <span class="text-gray-400">Altitude max.</span>
+                    <span>3,240 m</span>
+                </div>
+
+                <div class="flex justify-between border-b border-white/10 pb-4">
+                    <span class="text-gray-400">Altitude min.</span>
+                    <span>2,094 m</span>
+                </div>
+
+                <div class="flex justify-between border-b border-white/10 pb-4">
+                    <span class="text-gray-400">Type de parcours</span>
+                    <span>Montée → Descente</span>
+                </div>
+
+                <div class="flex justify-between border-b border-white/10 pb-4">
+                    <span class="text-gray-400">Saison recommandée</span>
+                    <span>Avril à novembre</span>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="h-[500px] bg-forest rounded-2xl overflow-hidden fade-up-scroll border border-white/10" id="map"></div>
+
+        </div>
+    </section>
+    <footer class="bg-obsidian text-white py-10 px-6 border-t border-white/10">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-sm font-light">
+            
+            <div class="text-white/70">
+                © 2026 DeUnaAlCerro. Tous droits réservés.
+            </div>
+
+            <div class="flex items-center gap-4 text-white/60">
+                <span>Expédition : Cordillère de Sama</span>
+                <span class="hidden md:inline">•</span>
+                <span>Bolivie</span>
+            </div>
+
+            <div class="text-white/50 text-xs">
+                Conçu et développé par DeUnaAlCerro
+            </div>
+
+        </div>
+    </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
